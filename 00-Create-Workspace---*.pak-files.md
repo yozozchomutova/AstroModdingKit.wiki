@@ -16,3 +16,7 @@ Now you know what it does, so go in original game's directory to `...\ASTRONEER\
 
 ### Other tools
 In the next tutorials, we'll be using <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki#other-tools">UAssetGUI</a>. Make sure to get it and I recommend you to extract it in your workspace folder, just for the easier access.
+
+### Final look
+Your workspace folder should look atleast like this:<br><br>
+![image](https://github.com/user-attachments/assets/2447e4b5-6444-4c39-bf7a-94fd652aa4ae)
