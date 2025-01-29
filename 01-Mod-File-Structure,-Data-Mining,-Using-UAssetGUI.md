@@ -1,0 +1,128 @@
+As mentioned before UAssetGUI allows you to read ***.uasset** files, but also it can write in it.<br>
+Workspace is prepared, time to create some mods.
+
+# Your first Mod
+Each mod you are creating will have It's own folder. The main idea of our first mod, is to play with smelting furnace recipes. You'll learn how to work with UAssetGUI, add/remove/modify elements and structure.
+
+Firstly, create new mod folder and name it in this format.
+
+# Mod Folder Naming Format
+Naming your main mod folder is important, it can result in error, if you name it incorrectly and try it to put into mod loader.<br>
+`000-<mod_name>.<optional_author>-<version>_P`<br>
+| Tag | Description |
+| - | - |
+| <mod_name> | Put your mod name, can be anything, just don't put space anywhere there. |
+|<optional_author> | If you want to put your author name there, don't forget to put **dot** before. |
+| \<version> | Use `X.X.X` format. As this is your first version of your mod, I recommend you to put `0.1.0` for now. Every time you want to publish update to your mod, you will just increase version number. If your mod is working reliably, I would recommend you set version to 1.0.0 and go on... |
+
+In our case, we'll name our first mod "**000-SmelterRecipes-0.1.0_P**".
+
+# Add metadata.json
+Inside your mod folder create file "**metadata.json**". Take a look at <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/metadata.json---manifest.json#metadatajson-for-mod-loader">metadata explanation</a>, you don't have to read it now. Just copy **metadata content** below.
+
+| IMPORTANT: Make sure you have file extensions enabled/visible in your file explorer. Otherwise your metadata might be named `metadata.json.txt`. This is unacceptable for mod loader and will result in error. |
+| - |
+
+**metadata.json content:**
+``` JSON
+{
+    "schema_version": 2,
+    "name": "Smelter Recipes",
+    "mod_id": "SmelterRecipes",
+    "author": "YourNickname",
+    "description": "Mod changing some smelting furnace recipes.",
+    "version": "0.1.0",
+    "sync": "serverclient"
+}
+```
+Save and close.
+
+# Testing your blank Mod
+Now you can pick whole mod folder (000-YourModName...) and drag it into **repack.bat**. It will generate ***.pak** file that can be dragged right into the Mod Loader.
+
+![image](https://github.com/user-attachments/assets/6e145319-cb34-406c-bf88-fb63ea3f1b7d)
+
+If you get error while adding mod, check your mod folder name and metadata.json or just ask for help on the discord server.<br>
+Currently mod does nothing, so let's focus on that.
+
+# Exploring game files
+Go back to your modding workspace folder and you have that **/Astro-WindowsNoEditor/** folder that was already created in <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/00-Create-Workspace---*.pak-files#game-data-pak">previous tutorial</a>. Most of the time, you'll be interested in **/Astro/Content/**, it contains all game data. Textures, 3D Models, Sounds, Blueprints, etc.. But it doesn't contain components, those are in shipping executable, you can only access that by reverse engineering. Files you can find:
+| Extension | Description |
+| - | - |
+| *.uasset, *.uexp | Actors, Bleuprints, Objects, Assets (Images, 3D Models, etc...) |
+| *.umap | Levels, Scenes |
+| *.uplugin | Unreal Engine plugins |
+
+| **TIP:** Use <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki#other-tools">FModel</a> for viewing textures, 3D models, etc. You can also export them. |
+| - |
+
+But because we want to modify smelting furnace recipe, let's search inside **.../Astro/Content/** folder for "**smelting**" word (FModel is better for searching, but file explorer is still good enough).<br>
+If you're using file explorer, search for "**\*smelting**" instead. Without that '**\***' character you won't get all results.
+
+Found anything? Do you see that "**ActorSmeltingFurnace.uasset**" coming from **Astro/Content/Items/DestructionItems/**?<br>
+*(If no, then you've probably made mistake somewhere. Check again your typing and folder you're in or come ask for help on discord.)*
+
+But as we all know, smelter is not destruction item, so that's not what we are looking for. Let's search different word now, for example "**smelt**". Now a lot more files should appear and uassets **SmelterOutputListItem.uasset**, **Smelter_Large.uasset** may fall into your eyes (from **/Astro/Content/Components_Large/**).
+
+Now you know that file we are searching for is **SmelterOutputListItem**. 
+
+| Some stuff are just not named as you may think at first. Another example is **Atrox**. In game files It's named as **Radiated**, if you search for **atrox** keyword, you'll probably find something that you're not really looking for. Another example: **Chemistry Lab** -> **Resource Combiner** in game files. Your best bet is to search for different keywords or look for references in files/assets that you think, your searched asset uses. Searching can be sometimes hard and time consuming proccess. You can also ask on discord, there can be people that already discovered the thing you are looking for and thus saving you lot of time and headeache. |
+| - |
+
+| **TIP:** You can use <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki#other-tools">FModel</a> to export folder and all items in it into **.json** files. Then you can use **Visual Code** or something similar, open that folder and then search for words/string **in all files**. It's great way how to search for references and can save you lot of time. |
+| - |
+
+Great, now let's launch **UAssetGUI** and open **/Astro/Content/Components_Large/SmelterOutputListItem.uasset**. Since this is small file, go to topbar **View -> Expand All**, that will open all properties in **Export Data**. By clicking trough all items in there you will definitely see that list with 10 lements. (It's in **Export Data -> Default__SmelterOutputItemList_C -> 1 (1) -> ItemTypes (10)**). Now you're definitely familiar with these names. Before modifying, you can take a look on **UAssetStructuring**, otherwise there's one more important thing to do.
+
+# Understanding UAssetGUI Structuring
+![image](https://github.com/user-attachments/assets/2e2615b7-d647-4c79-bcd7-8931491b9234)
+
+Every ***.uasset** will have same root structure (General Information, ..., Export Data). The most important ones are:
+| Property | Description |
+| - | - |
+| Name Map | Containst list of all strings/texts that asset contains. |
+| Import Data | Imports classes/scripts/other objects. |
+| Export Information | List of all elements that are in Export Data. |
+| Export Data | The most used one. You'll be modifying values in there. |
+
+| WARNING: Currently I'm probably not good enough to explain you UAssetGUI that much, I would recommend to look for different guides on UAssetGUI (for example https://unofficial-modding-guide.com/posts/uassetmodding/), there are other guides on the internet. |
+| - |
+
+- Searching for texts can take long depending on file size. I would recommend FModel more for searching for texts.
+
+**Name Map:**
+- In **Name Map**, once you change any string, changes will appear everywhere. It's better to rename strings in **Name Map** rather than anywhere else.
+- If you type new string anywhere and hit **Save**, it gets generated inside **Name Map** automatically.
+- Don't remove middle elements inside **Name Map**, it may ruin offsets and thus breaking whole file. Remove only last ones.
+
+**Export Data:**
+- **Export XXX (Default__**.. ..**_C)** is root component, you will find there components and their properties connected to it.
+- Component variables that are **NOT** changed to something else than default, will **NOT** be visible. However you can simply add them and change value as you wish. You just need to know exact variable name and type.
+
+# Overwriting game files
+| Mod loader takes all your files and folders (except **metadata.json**) inside your mod folder and directly integrates/paste them into game's **.pak** file. You have to pay attention to file pathing. Files that already exist, will get overwritten and other files will just sit there, ignored if they are not referenced somewhere. As we know, game's **.pak** contains **/Astro/Content/** with game assets and **/Engine/...** (not important for us, but if you want to modify something in there, go for it). |
+| - |
+
+Some example for better undestanding:<br>
+1. File will be overwritten:<br>
+`/<GameFolder>/Astro/Content/Components_Large/SmelterOutputItemList.uasset`<br>
+\+<br>
+`/000-SmelterRecipes-0.1.0_P/Astro/Content/Components_Large/SmelterOutputItemList.uasset`
+
+2. File **WON'T** be overwritten and will be ignored:<br>
+`/<GameFolder>/Astro/Content/Components_Large/SmelterOutputItemList.uasset`<br>
+\+<br>
+`/000-SmelterRecipes-0.1.0_P/SmelterOutputItemList.uasset`
+
+2. Folder **WON'T** be overwritten/cleared, mod loader only overwrittes files, but not folders:<br>
+`/<GameFolder>/Astro/Content/Components_Large/SmelterOutputItemList.uasset`<br>
+\+<br>
+`/000-SmelterRecipes-0.1.0_P/Astro/Content/Components_Large/`
+
+We found exact file and we found exact spot we want to modify. Now you can close UAssetGUI and create folders **pathing** like this:<br>
+`/000-SmelterRecipes-0.1.0_P/Astro/Content/Components_Large/`
+
+Now you copy (not move) that file (**SmelterOutputItemList.uasset AND ALSO SmelterOutputItemList.uexp**) into your newly created folder:<br>
+`/000-SmelterRecipes-0.1.0_P/Astro/Content/Components_Large/`
+
+
