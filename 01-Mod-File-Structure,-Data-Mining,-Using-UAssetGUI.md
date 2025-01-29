@@ -94,6 +94,7 @@ Every ***.uasset** will have same root structure (General Information, ..., Expo
 - In **Name Map**, once you change any string, changes will appear everywhere. It's better to rename strings in **Name Map** rather than anywhere else.
 - If you type new string anywhere and hit **Save**, it gets generated inside **Name Map** automatically.
 - Don't remove middle elements inside **Name Map**, it may ruin offsets and thus breaking whole file. Remove only last ones.
+- **/Game/ = /Astro/Content/**. It's completely same folder, but under different name. Any string that starts with "/Game/..." means path and It's only mentioned in **Import Data**.
 
 **Export Data:**
 - **Export XXX (Default__**.. ..**_C)** is root component, you will find there components and their properties connected to it.
@@ -123,6 +124,28 @@ We found exact file and we found exact spot we want to modify. Now you can close
 `/000-SmelterRecipes-0.1.0_P/Astro/Content/Components_Large/`
 
 Now you copy (not move) that file (**SmelterOutputItemList.uasset AND ALSO SmelterOutputItemList.uexp**) into your newly created folder:<br>
-`/000-SmelterRecipes-0.1.0_P/Astro/Content/Components_Large/`
+`/000-SmelterRecipes-0.1.0_P/Astro/Content/Components_Large/SmelterOutputItemList.uasset` + `/SmelterOutputItemList.uexp`
 
+Open **UAssetGUI** once again, now open **SmelterOutputItemList** SITTING INSIDE YOUR MOD (not from extracted astro .pak) and you'll head to **Export Data -> ItemTypes(10)** again.
 
+| Now you can play with asset as you wish. Anytime you mess up, you can always copy same file from extracted .pak and paste it again to your mod. |
+| - |
+
+# UAssetGUI: Removing elements
+| Removing elements is really simple. Just click on item and press **[DEL]** on your keyboard. Row will dissapear immediately. If there are no elements, whole property object may dissapear. Press **File -> Save** and changes should be visible immediately. |
+| - |
+
+In our case, simply remove some elements as you can see:
+![image](https://github.com/user-attachments/assets/58384357-9f0d-45e0-8947-619817afe53a)
+
+# UAssetGUI: Modifying elements
+| Modifying elements is simple aswell, but it also depends what exactly you are modifying. Double click on window and type anything you want. If you Save asset, you should check row again. If you typed correctly, changes should stay there, otherwise row will dissapear. If double click doesn't do anything, It's because It's most likely "ObjectProperty" and not simple value like text, number, etc... In that case, you are changing "Variant". Variant corresponds according to the "Import Data" table. |
+| - |
+
+I want to change first 2 rows (Copper_C, Aluminium_C) to (Iron_C, Carbon_C). Unfortunately it's object, so we have to change It's **Variant**. Head to the **Import Data** and look **IDs** (First column) of Iron_C and Carbon_C. Once you find them, go back to **ItemTypes (4)** and replace **Variant** in first 2 rows. Picture below may help you understand:
+
+![image](https://github.com/user-attachments/assets/52d8f9e0-7de1-4da8-806f-1973a7fe4447)
+
+# UAssetGUI: Adding elements
+| There are 2 ways to add something Adding elements is more difficult task |
+| - |
