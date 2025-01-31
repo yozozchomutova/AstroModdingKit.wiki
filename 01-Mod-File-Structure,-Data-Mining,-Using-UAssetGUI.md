@@ -88,7 +88,7 @@ Every ***.uasset** will have same root structure (General Information, ..., Expo
 | WARNING: Currently I'm probably not good enough to explain you UAssetGUI that much, I would recommend to look for different guides on UAssetGUI (for example https://unofficial-modding-guide.com/posts/uassetmodding/), there are other guides on the internet. |
 | - |
 
-- Searching for texts can take long depending on file size. I would recommend FModel more for searching for texts.
+- Searching for texts can take long depending on file size. I would recommend **FModel** more for searching texts.
 
 **Name Map:**
 - In **Name Map**, once you change any string, changes will appear everywhere. It's better to rename strings in **Name Map** rather than anywhere else.
@@ -199,7 +199,7 @@ We could theoretically change one of the already existing resource. But let's ma
 There are 2 ways to do it: Use mod loader/integrator to do it for you or you can do it manually (If you want to understand UAssetGUI more in-depth).
 Use <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/01-Mod-File-Structure,-Data-Mining,-Using-UAssetGUI#bonus-integrate-with-metedatajson">first method</a> for easier implementation.
 
-# UAssetGUI: Importing Classes
+# UAssetGUI: Importing Classes (Optionall)
 | IGNORE THIS SECTION, IF YOU ARE ADDING STUFF TROUGH METADATA.JSON INTEGRATOR METHOD. |
 | - |
 | Sometimes you may want to completely new reference. In that case, you have to import package and class. Head to the Import Data section and create new rows:  |
@@ -222,7 +222,7 @@ Congrats! You can now smelt 3 carbons into single diamond using smelting furnace
 
 ![image](https://github.com/user-attachments/assets/a7156163-fecd-462b-a72f-51ea4bd5da39)
 
-# Bonus: Integrate with metedata.json
+# Integrate with metedata.json
 
 You can skip whole **UAssetGUI: Importing classes** process and just write this inside your mod **metadata.json**. I'll explain more details later in different tutorial or you can check <a href="https://astroneermodding.readthedocs.io/en/latest/standards/metadatav2.html">official docs</a>:
 
