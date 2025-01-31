@@ -180,11 +180,12 @@ So now we have 3 files to work with:
 - **/000-SmelterRecipes-0.1.0_P/Astro/Content/Items/ItemTypes/Composites/Diamond**
 
 **CombinerOutputItemlist.uasset**<br>
-Simple, remove Diamond in Item Types. And you're done.
+Simple, remove **Diamond** in **Item Types**. And you're done.
 
 **Diamond.uasset**<br>
 Simple aswell. Find **ConstructionRecipe (1)** and change... nothing... Because we have to change in **Name Map** 4th element (**/Game/Items/ItemTypes/Composites/Graphene** to -> **/Game/Items/ItemTypes/Composites/Carbon**). And also change there class **Graphene_C** to -> **Carbon_C**. And It's default aswell: **Default__Graphene_C** to -> **Default__Carbon_C**. Now there shouldn't be any mention of **Graphene**.<br>
-And now the most dfificult one:
+
+![image](https://github.com/user-attachments/assets/fd9daf1b-c7f0-4028-93af-9b2a55cf8b7a)
 
 **SmelterOutputItemList.uasset**<br>
 We could theoretically change one of the already existing resource. But let's make it more interesting and integrate Diamond as new object.
