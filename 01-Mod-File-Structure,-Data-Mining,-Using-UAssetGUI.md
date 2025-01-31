@@ -171,8 +171,10 @@ Save, Repack, Import, Test...
 # First Mod: Smelting Diamond
 Time to make something more interesting that can change gameplay a little bit. The goal of this section is to make, that Carbon smeltable into Diamond (And thus remove Diamond from Chemistry Lab recipes).
 
-First thing to do, is to find files, which will need to be modified in some way. We already have **.../SmelterOutputItemList.uasset** (reset that to original state, by copying it from exttraced game .pak). We also will be working **Diamond** crafting recipe. Definitely not found in smelter files, but can be found inside **/Content/Items/ItemTypes/Composites/Diamond.uasset** (copy that file along with .uexp to your mod, don't forget to create same paths inside your mod folder.)<br>
-Carbon or Graphene doesn't contain any usefull information about crafting Diamond, so let's ignored them. But we also said, that we don't want Diamond to appear in Chemistry Lab. And as said some time before, in game files It's called **ResourceCombinner** (from **/Content/Components_Large/ResourceCombiner**). Trough UAssetGUI you can see that it uses **CombinerOutputItemList** (same folder as **ResourceCombiner**). And there we can see Diamond that we don't want to be there. CombinerOutputItemList is third and last item we add to our mod (again check correct path).
+First thing to do, is to find files, which will need to be modified in some way. We already have **.../SmelterOutputItemList.uasset** (reset that to original state, by copying it from exttraced game .pak).<br>
+We also will be working **Diamond** crafting recipe. Definitely not found in smelter files, but can be found inside **/Content/Items/ItemTypes/Composites/Diamond.uasset** (copy that file along with .uexp to your mod, don't forget to create same paths inside your mod folder.)<br>
+Carbon or Graphene doesn't contain any usefull information about crafting Diamond, so let's ignored them.<br>
+But we also said, that we don't want Diamond to appear in Chemistry Lab. And as said some time before, in game files It's called **ResourceCombinner** (from **/Content/Components_Large/ResourceCombiner**). Through UAssetGUI you can see that it uses **CombinerOutputItemList** (same folder as **ResourceCombiner**). And there we can see Diamond that we don't want to be there. CombinerOutputItemList is third and last item we add to our mod (again check correct path).
 
 So now we have 3 files to work with:
 - **/000-SmelterRecipes-0.1.0_P/Astro/Content/Components_Large/CombinerOutputItemList**
@@ -183,14 +185,63 @@ So now we have 3 files to work with:
 Simple, remove **Diamond** in **Item Types**. And you're done.
 
 **Diamond.uasset**<br>
-Simple aswell. Find **ConstructionRecipe (1)** and change... nothing... Because we have to change in **Name Map** 4th element (**/Game/Items/ItemTypes/Composites/Graphene** to -> **/Game/Items/ItemTypes/Composites/Carbon**). And also change there class **Graphene_C** to -> **Carbon_C**. And It's default aswell: **Default__Graphene_C** to -> **Default__Carbon_C**. Now there shouldn't be any mention of **Graphene**.<br>
+Simple aswell. Find **ConstructionRecipe (1)** and change... nothing... Because we have to change stuff inside **Name Map**:
+- **/Game/Items/ItemTypes/Composites/Graphene** -> **/Game/Items/ItemTypes/Composites/Carbon**
+- **Graphene_C** -> **Carbon_C**
+- **Default__Graphene_C** -> **Default__Carbon_C**
+
+Now there shouldn't be any mention of **Graphene**. Also you can go to **Export Data -> Export 2 (Default__Diamond_C) -> 1 (10) -> ConstructionRecipe -> Ingredients -> Ingredients** and change **Count** to **3** (Yes, it means, that you have to put 3 carbons to make single diamond).
 
 ![image](https://github.com/user-attachments/assets/fd9daf1b-c7f0-4028-93af-9b2a55cf8b7a)
 
 **SmelterOutputItemList.uasset**<br>
-We could theoretically change one of the already existing resource. But let's make it more interesting and integrate Diamond as new object.
+We could theoretically change one of the already existing resource. But let's make it more interesting and integrate Diamond as new object.<br>
+There are 2 ways to do it: Use mod loader/integrator to do it for you or you can do it manually (If you want to understand UAssetGUI more in-depth).
 
 # UAssetGUI: Importing Classes
 | IGNORE THIS SECTION, IF YOU ARE ADDING STUFF TROUGH METADATA.JSON INTEGRATOR METHOD. |
-| Sometimes you may want to reference to something, but it is not mentioned in asset already. In that case, you have to import package. Create  |
 | - |
+| Sometimes you may want to completely new reference. In that case, you have to import package and class. Head to the Import Data section and create new rows:  |
+| 1. Row - Import Package - ClassPackage: /Script/CoreUObject, ClassName: Package, ObjectName: <path_to_class> |
+| 2. Row - Import class from package - ClassPackage: <path_to_class>, ClassName: \<class>_C, ObjectName: Default__\<class>_C |
+| 3. Row - Import blueprint - ClassPackage: /Script/Engine, ClassName: BlueprintGeneratedClass, ObjectName: <class> |
+| Linking through OuterIndex - 1. (Package) Packages are always 0 - 2. (Class from package) ID of Package/1.Row - 3. (Blueprint) ID of Package/1.Row |
+
+We will use **Carbon_C** for inspiration:
+
+![image](https://github.com/user-attachments/assets/f5cbf5e9-65b8-42ae-99a1-5c7580fde12f)
+
+If we follow template listed above, you should end up with creating these 3 new lines inside **Import Data**:
+
+![image](https://github.com/user-attachments/assets/3812eee1-be59-4607-9961-7ce2344c6543)
+
+Now don't forget to add our implemented **Diamond** in **ItemTypes**.
+
+Congrats! You can now smelt 3 carbons into single diamond using smelting furnace. + Diamond option won't be visible in Chemistry Lab.
+
+![image](https://github.com/user-attachments/assets/a7156163-fecd-462b-a72f-51ea4bd5da39)
+
+# Bonus: Integrate with metedata.json
+
+You can skip whole **UAssetGUI: Importing classes** process and just write this inside your mod **metadata.json**. I'll explain more details later in different tutorial or you can check <a href="https://astroneermodding.readthedocs.io/en/latest/standards/metadatav2.html">official docs</a>:
+
+``` JSON
+{
+    "schema_version": 2,
+    "name": "Smelter Recipes",
+    "mod_id": "SmelterRecipes",
+    "author": "YourNickname",
+    "description": "Mod changing some smelting furnace recipes.",
+    "version": "0.1.0",
+    "sync": "serverclient",
+    "integrator": {
+        "item_list_entries": {
+             "/Game/Components_Large/SmelterOutputItemList": {
+                 "ItemTypes": [
+                     "/Game/Items/ItemTypes/Composites/Diamond"
+                 ]
+             }
+        }
+    }
+}
+```
