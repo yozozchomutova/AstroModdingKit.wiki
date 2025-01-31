@@ -20,7 +20,7 @@ In our case, we'll name our first mod "**000-SmelterRecipes-0.1.0_P**".
 # Add metadata.json
 Inside your mod folder create file "**metadata.json**". Take a look at <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/metadata.json---manifest.json#metadatajson-for-mod-loader">metadata explanation</a>, you don't have to read it now. Just copy **metadata content** below.
 
-| IMPORTANT: Make sure you have file extensions enabled/visible in your file explorer. Otherwise your metadata might be named `metadata.json.txt`. This is unacceptable for mod loader and will result in error. |
+| IMPORTANT: Make sure you have file extensions enabled/visible in your file explorer. Otherwise your metadata might be named `metadata.json.txt` and result in error. |
 | - |
 
 **metadata.json content:**
@@ -69,7 +69,7 @@ Now you know that file we are searching for is **SmelterOutputListItem**.
 | Some stuff are just not named as you may think at first. Another example is **Atrox**. In game files It's named as **Radiated**, if you search for **atrox** keyword, you'll probably find something that you're not really looking for. Another example: **Chemistry Lab** -> **Resource Combiner** in game files. Your best bet is to search for different keywords or look for references in files/assets that you think, your searched asset uses. Searching can be sometimes hard and time consuming proccess. You can also ask on discord, there can be people that already discovered the thing you are looking for and thus saving you lot of time and headeache. |
 | - |
 
-| **TIP:** You can use <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki#other-tools">FModel</a> to export folder and all items in it into **.json** files. Then you can use **Visual Code** or something similar, open that folder and then search for words/string **in all files**. It's great way how to search for references and can save you lot of time. |
+| You can use <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki#other-tools">FModel</a> to export folder and all items in it into **.json** files. Then you can use **Visual Code** or something similar, open that folder and then search for words/string **in all files**. It's great way how to search for references and can save you lot of time. |
 | - |
 
 Great, now let's launch **UAssetGUI** and open **/Astro/Content/Components_Large/SmelterOutputListItem.uasset**. Since this is small file, go to topbar **View -> Expand All**, that will open all properties in **Export Data**. By clicking trough all items in there you will definitely see that list with 10 lements. (It's in **Export Data -> Default__SmelterOutputItemList_C -> 1 (1) -> ItemTypes (10)**). Now you're definitely familiar with these names. Before modifying, you can take a look on **UAssetStructuring**, otherwise there's one more important thing to do.
@@ -197,6 +197,7 @@ Now there shouldn't be any mention of **Graphene**. Also you can go to **Export 
 **SmelterOutputItemList.uasset**<br>
 We could theoretically change one of the already existing resource. But let's make it more interesting and integrate Diamond as new object.<br>
 There are 2 ways to do it: Use mod loader/integrator to do it for you or you can do it manually (If you want to understand UAssetGUI more in-depth).
+Use <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/01-Mod-File-Structure,-Data-Mining,-Using-UAssetGUI#bonus-integrate-with-metedatajson">first method</a> for easier implementation.
 
 # UAssetGUI: Importing Classes
 | IGNORE THIS SECTION, IF YOU ARE ADDING STUFF TROUGH METADATA.JSON INTEGRATOR METHOD. |
