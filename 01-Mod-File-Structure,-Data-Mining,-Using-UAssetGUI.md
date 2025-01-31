@@ -199,7 +199,7 @@ We could theoretically change one of the already existing resource. But let's ma
 There are 2 ways to do it: Use mod loader/integrator to do it for you or you can do it manually (If you want to understand UAssetGUI more in-depth).
 Use <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/01-Mod-File-Structure,-Data-Mining,-Using-UAssetGUI#bonus-integrate-with-metedatajson">first method</a> for easier implementation.
 
-# UAssetGUI: Importing Classes (Optionall)
+# UAssetGUI: Importing Classes (Optional)
 | IGNORE THIS SECTION, IF YOU ARE ADDING STUFF TROUGH METADATA.JSON INTEGRATOR METHOD. |
 | - |
 | Sometimes you may want to completely new reference. In that case, you have to import package and class. Head to the Import Data section and create new rows:  |
