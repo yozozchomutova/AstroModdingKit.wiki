@@ -171,10 +171,10 @@ Save, Repack, Import, Test...
 # First Mod: Smelting Diamond
 Time to make something more interesting that can change gameplay a little bit. The goal of this section is to make, that Carbon smeltable into Diamond (And thus remove Diamond from Chemistry Lab recipes).
 
-First thing to do, is to find files, which will need to be modified in some way. We already have **.../SmelterOutputItemList.uasset** (reset that to original state, by copying it from exttraced game .pak).<br>
+First thing to do, is to find files, which we will modify. We already have **.../SmelterOutputItemList.uasset** (reset that to original state, by copying it from exttraced game .pak).<br>
 We also will be working **Diamond** crafting recipe. Definitely not found in smelter files, but can be found inside **/Content/Items/ItemTypes/Composites/Diamond.uasset** (copy that file along with .uexp to your mod, don't forget to create same paths inside your mod folder.)<br>
-Carbon or Graphene doesn't contain any usefull information about crafting Diamond, so let's ignored them.<br>
-But we also said, that we don't want Diamond to appear in Chemistry Lab. And as said some time before, in game files It's called **ResourceCombinner** (from **/Content/Components_Large/ResourceCombiner**). Through UAssetGUI you can see that it uses **CombinerOutputItemList** (same folder as **ResourceCombiner**). And there we can see Diamond that we don't want to be there. CombinerOutputItemList is third and last item we add to our mod (again check correct path).
+Carbon or Graphene doesn't contain any usefull information about crafting Diamond, ignore them.<br>
+We also don't want Diamond to appear in Chemistry Lab. And as said some time before, in game files It's called **ResourceCombiner** (from **/Content/Components_Large/ResourceCombiner**). Through UAssetGUI you can see that it uses **CombinerOutputItemList** (same folder as **ResourceCombiner**). And there we can see Diamond that we don't want to be there. **CombinerOutputItemList** is third and last item we add to our mod.
 
 So now we have 3 files to work with:
 - **/000-SmelterRecipes-0.1.0_P/Astro/Content/Components_Large/CombinerOutputItemList**
@@ -182,10 +182,10 @@ So now we have 3 files to work with:
 - **/000-SmelterRecipes-0.1.0_P/Astro/Content/Items/ItemTypes/Composites/Diamond**
 
 **CombinerOutputItemlist.uasset**<br>
-Simple, remove **Diamond** in **Item Types**. And you're done.
+Simply remove **Diamond** in **Item Types**. And you're done.
 
 **Diamond.uasset**<br>
-Simple aswell. Find **ConstructionRecipe (1)** and change... nothing... Because we have to change stuff inside **Name Map**:
+Find **ConstructionRecipe (1)** and change... nothing... Because we have to change stuff inside **Name Map**:
 - **/Game/Items/ItemTypes/Composites/Graphene** -> **/Game/Items/ItemTypes/Composites/Carbon**
 - **Graphene_C** -> **Carbon_C**
 - **Default__Graphene_C** -> **Default__Carbon_C**
