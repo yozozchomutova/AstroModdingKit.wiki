@@ -45,10 +45,19 @@ Most common ones (for body):
 - T3 Placement - ??
 - T4 Placement - ??
 
-Turn it into power cable
+<a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/Slots#power-cable-slot">Turn it into power cable.</a>
+
+# Body Slot
+Mark slot as body slot.
+
+1. Make sure you have <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/Slots#child-slot-class">body slot class<a/>.
+2. Functions -> Override -> **GetBodySlotLegacy**
+3. Remove old one and drag in your new body slot.
+4. Connect body slot to output parameter.
+5. Go to your **Physical Item Component** and change **Tool Move Tier**, depending on tier.
 
 # Indicator (Item Hologram)
-= Shows item as hologram
+Shows item as hologram
 
 ![image](https://github.com/user-attachments/assets/91670ced-6422-4bc5-bceb-93d0051862ff)
 
@@ -72,6 +81,16 @@ Example:
 ![image](https://github.com/user-attachments/assets/ebe6f1f3-96f2-4c01-8b49-972bea5c7813)
 
 # Power Cable Slot
+| Unfinished section, actor should have ActorStreamingPowerNode, but I never got it to work |
+| - |
 
+Make cable slot.
+
+![image](https://github.com/user-attachments/assets/08a5cd81-ab10-4f6f-a6ae-9d59e82e11cd)
+
+Change slot component variables:
+- **Child Slot Class** - **PowerSlot_StreamingCable**
+- **Breakable** - True
+- **Configuration** - Horizontal
 
 # Events
