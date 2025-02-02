@@ -4,7 +4,7 @@ Slot for putting items on it or acts as body chasis.
 - Initially, slot always points up (blue arrow in UE)
 
 # Component Variables
-- **Child Slot Class** - <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/Slots#child-slot-class">Explanation below</a>.
+- **Child Slot Class** - <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/Slots-(Child-Slot-Component)#child-slot-class">Explanation below</a>.
 - **Slottable Items Filtration List** - Put Item List blueprint inside it.
 - **Slottable Items Filtration List Behaviour** - 
   - **Ignore** - *? Nothing happens ?*
