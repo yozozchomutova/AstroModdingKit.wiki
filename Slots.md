@@ -56,6 +56,8 @@ Mark slot as body slot.
 4. Connect body slot to output parameter.
 5. Go to your **Physical Item Component** and change **Tool Move Tier**, depending on tier.
 
+![image](https://github.com/user-attachments/assets/65512aef-647a-4a56-b7ff-11b6bf10464f)
+
 # Indicator (Item Hologram)
 Shows item as hologram
 
@@ -94,3 +96,14 @@ Change slot component variables:
 - **Configuration** - Horizontal
 
 # Events
+Physical Item events:
+- **Event Released From Slot** - Fires when Physical Item (self) is picked up/removed from slot.
+  - **From Tool** - ??
+  - **New Owner** - ??
+- **Event Placed In Slot** - Fires when Physical Item (self) is slotted (put down, not being hovered over slot).
+  - **Slot** - Reference to slot it was placed in.
+  - **From Tool** - ??
+  - **Slotted During Initialization** - *? Event was fired, when game launched/save loaded. ?*
+
+Child Slot events:
+- ??
