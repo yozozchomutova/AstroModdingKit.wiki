@@ -45,6 +45,8 @@ Open that asset using **UAssetGUI** and you only need to edit values inside **Na
 
 Don't forget to integrate your resource (**Dirt** into **.../MasterItemList**) to game and I recommend **DEBUGX** by **GDutch** to spawn your resource, if you don't have any other way.
 
+![image](https://github.com/user-attachments/assets/05e8627f-bbb4-4344-bedd-2d99e7af71ff)
+
 # Creating new resource (Gas)
 *TODO*
 
