@@ -149,11 +149,11 @@ I want to change first 2 rows (Copper_C, Aluminium_C) to (Iron_C, Carbon_C). Unf
 # UAssetGUI: Adding elements
 **[ This section needs to be written better! ]**
 | There are 2 ways to add item. |
+| - |
 | First method is to fill information (some of them are not required) in blank row and hit enter. Save to see if element was really added / or dissapeared. |
 | Second method is to use metadata.json integrator. Instead replacing whole file with your modification, you will tell Mod integrator what and where to put element in something. This is better, because it won't conflict with other mods. For example there can be multiple mods that will add smeltable items to the list. (Something that first method cannot do, because all mods will overwrite that single file. |
-| - |
 
-I want to add here **Glass_C** and **Zin_C**. By looking at **Import Data** table, we can see that Glass_C ID is -6 and Zin_C ID = -11. Back in **ItemTypes (4)** look at last & blank row. Inside:
+I want to add here **Glass_C** and **Zin_C**. By looking at **Import Data** table, we can see that Glass_C ID is -6 and Zin_C ID = -11. Back in **ItemTypes (4)** look at last blank row, fill in there:
 - **Name** -> Fill with unique number.
 - **Type** -> Fill "**ObjectType**".
 - **Variant** -> -6 (because we want to reference it to **Glass_C**)
@@ -200,7 +200,7 @@ There are 2 ways to do it: Use mod loader/integrator to do it for you or you can
 Use <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/01-Mod-File-Structure,-Data-Mining,-Using-UAssetGUI#bonus-integrate-with-metedatajson">first method</a> for easier implementation.
 
 # UAssetGUI: Importing Classes (Optional)
-| IGNORE THIS SECTION, IF YOU ARE ADDING STUFF TROUGH METADATA.JSON INTEGRATOR METHOD. |
+| Ignore this section, If you are adding stuff through METADATA.JSON integrator |
 | - |
 | Sometimes you may want to completely new reference. In that case, you have to import package and class. Head to the Import Data section and create new rows:  |
 | 1. Row - Import Package - ClassPackage: /Script/CoreUObject, ClassName: Package, ObjectName: <path_to_class> |
