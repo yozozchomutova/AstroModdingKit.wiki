@@ -79,7 +79,7 @@ Check <a href="">basic setup</a>, when you are creating new **Control Panel** bl
 
 
 ## UI Interaction
-Optional / If you want to make panel widget interactable you need this in your control panel blueprint **Event Graph**.
+Optional / If you want to make panel widget interactable you need this in your control panel blueprint **Event Graph**.<br>
 
 | This might not be the ideal solution, if you know better, make an issue or just tell me on discord. |
 | - |
@@ -91,6 +91,10 @@ For just simple LMB clicks (dragging not supported):
 More advanced LMB clicks and drags:
 
 ![image](https://github.com/user-attachments/assets/860e3e8e-e62f-437f-86e7-f5e0ef95bd11)
+
+Also don't forget to remove physics colliders, if you are using **Skeletal Mesh**:
+
+![image](https://github.com/user-attachments/assets/83187dd8-a02a-4cbd-8127-8b0805d9c16b)
 
 ## Add your Control Panel to your Item
 In your item blueprint, add **Child Actor Component**, in which **Child Actor Class** will be your Control Panel Blueprint. Now you will position your control panel and you're done!
