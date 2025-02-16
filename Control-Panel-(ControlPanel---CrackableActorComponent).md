@@ -59,7 +59,7 @@ Check <a href="">basic setup</a>, when you are creating new **Control Panel** bl
 - **Transform** - Rotation [X,Y,Z] = [0,0,180]
 
 **CrackableActorComponent (Inherited):**
-- **Method** - Hover Face Camera
+- **Method** - Hover Face Camera (This will make panel follow player's camera)
 - **Cracked Orientation Component**
   - **Component Property** - "*CrackedOrientation*"
 - **Open Sound Event** - "*play_generic_controlpanel_open*"
@@ -68,3 +68,31 @@ Check <a href="">basic setup</a>, when you are creating new **Control Panel** bl
 - **Close on Unhandled Click** - Panel will close, if player's mouse click doesn't trigger any event/UI.
 - **Examinable** - True
 - **Cracks Only on Examine** - True
+- **Camera Space Offset** - Where examined control panel will be positioned. (You can put there [X,Y,Z] -> [260,80,0] as starting point)
+- **Pivot Angle** - Put **0.00** in there.
+
+**ClickableComponent (Inherited):**
+- **Show Virtual Cursor on Hover** - False
+- **Has Use Interaction by Default** - True
+- **Use Action Requires Hold** - False
+- **Default Use Context** - *UC Examine*
+
+
+## UI Interaction
+Optional / If you want to make panel widget interactable you need this in your control panel blueprint **Event Graph**.
+
+| This might not be the ideal solution, if you know better, make an issue or just tell me on discord. |
+| - |
+
+For just simple LMB clicks (dragging not supported):
+
+![image](https://github.com/user-attachments/assets/074900f4-2484-4ef2-b703-1a4f8f8b3751)
+
+More advanced LMB clicks and drags:
+
+![image](https://github.com/user-attachments/assets/860e3e8e-e62f-437f-86e7-f5e0ef95bd11)
+
+## Add your Control Panel to your Item
+In your item blueprint, add **Child Actor Component**, in which **Child Actor Class** will be your Control Panel Blueprint. Now you will position your control panel and you're done!
+
+![image](https://github.com/user-attachments/assets/59bcd165-f6b9-418a-bca2-296226405db8)
