@@ -63,7 +63,7 @@ If you hover with mouse over the item, you see It's tooltip, which works like pl
 - ...
 - **Screen Offset** - X,Y position of tooltip anchor/2D point (Example: [X,Y] -> [0,-100] moves tooltip up).
 - ...
-- **Badge Color** - Color of item icon, visible in tooltip.
+- **Badge Color** - *? Color of item icon, visible in tooltip. ?*
 - ...
 
 ## Procedural State (inherited)
@@ -71,4 +71,4 @@ If you hover with mouse over the item, you see It's tooltip, which works like pl
 
 # Updating Control Symbol (tooltip name, description, ...)
 
-![image](https://github.com/user-attachments/assets/dceda598-79be-4724-8608-11e6a4bf1ce2)
+![image](https://github.com/user-attachments/assets/9e7c596c-711c-405f-8317-3a06230d4530)
