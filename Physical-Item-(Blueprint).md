@@ -36,28 +36,28 @@ Physical form of item, links with <a href="https://github.com/yozozchomutova/Ast
 - **Is Unslotable** - *? Item cannot be put on any slot. ?*
 - ...
 
-# Item Component (inherited)
+## Item Component (inherited)
 - **Item Type** - Linked <a href="">Item Type</a> to this physical item.
 
-# Entity Link Component (inherited)
+## Entity Link Component (inherited)
 - ...
 
-# Terrain Component (inherited)
+## Terrain Component (inherited)
 - ...
 
-# Gravity Component (inherited)
+## Gravity Component (inherited)
 - ...
 
-# Clickable Component (inherited)
+## Clickable Component (inherited)
 - ...
 - **Use Action Requires Hold** - *? Player must hold to trigger action. ?**
 - **Default Use Context** - Type of use action.
 - ...
 
-# Slots Component (inherited)
+## Slots Component (inherited)
 - ...
 
-# Tooltip Component (inherited)
+## Tooltip Component (inherited)
 If you hover with mouse over the item, you see It's tooltip, which works like plane/2D square UI that always rotates to player camera (Also called as "Billboard").
 
 - ...
@@ -66,7 +66,7 @@ If you hover with mouse over the item, you see It's tooltip, which works like pl
 - **Badge Color** - Color of item icon, visible in tooltip.
 - ...
 
-# Procedural State (inherited)
+## Procedural State (inherited)
 - ...
 
 # Updating Control Symbol (tooltip name, description, ...)
