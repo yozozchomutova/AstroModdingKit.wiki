@@ -70,5 +70,13 @@ If you hover with mouse over the item, you see It's tooltip, which works like pl
 - ...
 
 # Updating Control Symbol (tooltip name, description, ...)
+Through this node, you can update tooltip parameters on single physical item.
 
 ![image](https://github.com/user-attachments/assets/9e7c596c-711c-405f-8317-3a06230d4530)
+
+You can get control symbol variables using this method.<br>
+(Not Tested) You can also set them, but it will set for all new items of this item type.<br>
+| **Fruit** here is **Item Type**. |
+| - |
+
+![image](https://github.com/user-attachments/assets/0f2f5ce4-f471-49b5-b753-609f9272b75a)
