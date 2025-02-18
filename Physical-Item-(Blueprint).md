@@ -1,5 +1,74 @@
 Physical form of item, links with <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/Item-Type-(Blueprint)">Item Type</a>.
 
+# (Self) Physical Item
+- **On Owner Changed** - Event, triggers when ??
+- **On Item Unpacked** - Event, triggers when item is unpackged.
+- **On Placed In Slot** - Event, triggers when item (self) is placed in slot somewhere.
+- **On Spawned In Slot** - Event, triggers when *? item is spawned/created already in slot. ?*
+- **On Emplaced In Slot** - Event, triggers when *? item is hovered over slot. ?*
+- **On Unemplaced From Slot** - Event, triggers when *? item stops being hovered over slot. ?*
+- **On Fully Emplaced** - Event, triggers when ??
+- **On Released From Slot** - Event, triggers when item (self) is released from any slot.
+- **On Released From Slot Safe** - Event, triggers when ??
+- **On Dropped In World** - Event, triggers when *? item touches something when released. ?*
+- **On Dropped In World Terrain** - Event, triggers when *? item touches terrain mesh when released. ?*
+- **On Picked up From World** - Event, triggers when *? player picks item up from ground. ?*
+- **On Failed to Pick Up from World** - Event, triggers when ??
+- **On Start in World** - Event, triggers when ??
+- **On Moved** - Event, triggers when *? every time item is moves somewhere. ?*
+- **On Motion State Changed** - Event, triggers when ??
+- **On Set Cardinal Direction** - Event, triggers when *? item rotates while being hovered over some slot. (north, east, south, west) ?*
+- **On Replication Data Changed** - Event, triggers when ??
+- **On Is Attached to Terrain Changed** - Event, triggers when ??
+
+- ...
+- **Printer Height** - Maximal top height of printer head, when item is being printed.
+- **Tool Move Tier** - Tier / How item will be carried and placed in slots.
+  - **1** - Backpack / Takes single slot / Placed in backpack slot.
+  - **2** - Small / Takes 2 slots / Character will carry it in It's hands.
+  - **3** - Large / Takes 4 slots (H pattern) / Can be moved, but not carried in hands.
+  - **4** - XL / Takes like XL platform slots / Can be moved, but not carried in hands.
+- ...
+- **Is Movable** - *? Can be moved by player. ?*
+- ...
+- **Print Speed Override** - *? How fast item will be printed. ?*
+- ...
+- **Is Unslotable** - *? Item cannot be put on any slot. ?*
+- ...
+
+# Item Component (inherited)
+- **Item Type** - Linked <a href="">Item Type</a> to this physical item.
+
+# Entity Link Component (inherited)
+- ...
+
+# Terrain Component (inherited)
+- ...
+
+# Gravity Component (inherited)
+- ...
+
+# Clickable Component (inherited)
+- ...
+- **Use Action Requires Hold** - *? Player must hold to trigger action. ?**
+- **Default Use Context** - Type of use action.
+- ...
+
+# Slots Component (inherited)
+- ...
+
+# Tooltip Component (inherited)
+If you hover with mouse over the item, you see It's tooltip, which works like plane/2D square UI that always rotates to player camera (Also called as "Billboard").
+
+- ...
+- **Screen Offset** - X,Y position of tooltip anchor/2D point (Example: [X,Y] -> [0,-100] moves tooltip up).
+- ...
+- **Badge Color** - Color of item icon, visible in tooltip.
+- ...
+
+# Procedural State (inherited)
+- ...
+
 # Updating Control Symbol (tooltip name, description, ...)
 
 ![image](https://github.com/user-attachments/assets/dceda598-79be-4724-8608-11e6a4bf1ce2)
