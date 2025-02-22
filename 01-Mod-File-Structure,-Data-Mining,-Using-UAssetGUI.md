@@ -12,8 +12,8 @@ Naming your main mod folder is important, it can result in error, if you name it
 | Tag | Description |
 | - | - |
 | <mod_name> | Put your mod name, can be anything, just don't put space anywhere there. |
-|<optional_author> | If you want to put your author name there, don't forget to put **dot** before. |
-| \<version> | Use `X.X.X` format. As this is your first version of your mod, I recommend you to put `0.1.0` for now. Every time you want to publish update to your mod, you will just increase version number. If your mod is working reliably, I would recommend you set version to 1.0.0 and go on... |
+|<optional_author> | If you want to put your author name there, don't forget to put '**.**' character before. |
+| \<version> | I highly recommend to use `X.X.X` format. As this is your first version of your mod, I recommend you to put `0.1.0` for now. Every time you want to publish update to your mod, you will just increase version number. If your mod is working reliably, I would recommend you set version to 1.0.0 and go on... |
 
 In our case, we'll name our first mod "**000-SmelterRecipes-0.1.0_P**".
 
