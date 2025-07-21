@@ -1,13 +1,13 @@
 List of places, where and how you can integrate your stuff into game.
 
-# Actors
+# Adding Actor
 ```JSON
 "persistent_actors": [
     "/Game/Mods/.../YourActor"
 ],
 ```
 
-# Lists
+# Adding to List
 "item_list_entries: {"<br>
 "/Game/[ path to file you want to integrate ]: {"<br>
 "[ specific list in that file ]: ["<br>
@@ -83,5 +83,82 @@ alternative:
             "/Game/Mods/Author/[ PhysicalItem ]"
         ]
     }
+}
+```
+
+## Resource Canisters items
+```JSON
+"item_list_entries": {
+    "/Game/Items/Canisters/ResourceCanister_ItemTypes": {
+        "ItemTypes": [
+            "/Game/Mods/Author/[ ItemType ]"
+        ]
+    },
+    "/Game/Items/ItemTypes/Components/MediumResourceCanister_IT": {
+        "ContainerSubtypeWhitelist": [
+            "/Game/Mods/Author/[ ItemType ]"
+        ]
+    },
+    "/Game/Items/ItemTypes/Components/LargeResourceCanister_IT": {
+        "ContainerSubtypeWhitelist": [
+            "/Game/Mods/Author/[ ItemType ]"
+        ]
+    },
+    "/Game/Items/ItemTypes/Components/ExtraLargeResourceCanister_IT": {
+        "ContainerSubtypeWhitelist": [
+            "/Game/Mods/Author/[ ItemType ]"
+        ]
+    }
+}
+```
+
+## Mined Resources
+```JSON
+"item_list_entries": {
+    "/Game/Globals/ResourceLists/MinedResources": {
+        "ItemType": [
+            "/Game/Mods/Author/[ ItemType ]"
+        ]
+    }
+}
+```
+
+## Initial Unlocked/Researched items
+```JSON
+"item_list_entries": {
+    "/Game/InitialUnlocks_Generous": {
+        "ItemTypes": [
+            "/Game/Mods/Author/[ ItemType ]"
+        ]
+    }
+}
+```
+
+## Auto Extractor resources
+You may use persistent actor here... Replace **Uranite** with your own **ItemType**.
+<img width="1054" height="273" alt="image" src="https://github.com/user-attachments/assets/87c64be2-6aa1-43bc-aecd-648f603216a0" />
+
+# Linking Actor Components to Actors
+Idk if it works with scene components aswell.
+```JSON
+"linked_actor_components": {
+    "/Game/[ path to actor ]": [
+        "/Game/Mods/Author/[ ActorComponent ]"
+    ]
+}
+```
+
+## All platforms
+```JSON
+"linked_actor_components": {
+    "/Game/Slots/Pads/Platform_BASE": [
+        "/Game/Mods/Author/[ ActorComponent ]"
+    ],
+    "/Game/Slots/Pads/Breadboard_BASE": [
+        "/Game/Mods/Author/[ ActorComponent ]"
+    ],
+    "/Game/Slots/Pads/Extender_BASE": [
+        "/Game/Mods/Author/[ ActorComponent ]"
+    ]
 }
 ```
