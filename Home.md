@@ -1,5 +1,7 @@
-Because I have made some mods, I would like to share here some my experiences and discoveries, so you don't have to. This is not official documentation, It's just my guide. I want to take some stuff from official docs into more detail. I will update this wiki reguralry.
+Because I have made some mods, I would like to share here some my (and collect from other modders) experiences and discoveries, so you don't have to. This is not official documentation, It's just my guide. Some stuff are here described into more details. Wiki will be updating this wiki reguralry.
 <br>Community modding **Discord server**: https://discord.gg/astroneer-modding-774729322674126858
+
+Contributors: io (s_h_r_o_m_p), ...
 
 ## [Modding game]
 ### Published mods websites
