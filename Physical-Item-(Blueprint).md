@@ -15,7 +15,7 @@ Physical form of item, links with <a href="https://github.com/yozozchomutova/Ast
 - **On Picked up From World** - Event, triggers when *? player picks item up from ground. ?*
 - **On Failed to Pick Up from World** - Event, triggers when ??
 - **On Start in World** - Event, triggers when ??
-- **On Moved** - Event, triggers when *? every time item is moves somewhere. ?*
+- **On Moved** - Event, triggers when player moves with item. Event won't trigger if item is placed in some slot and that slot moves (e.g. platform)
 - **On Motion State Changed** - Event, triggers when ??
 - **On Set Cardinal Direction** - Event, triggers when *? item rotates while being hovered over some slot. (north, east, south, west) ?*
 - **On Replication Data Changed** - Event, triggers when ??
@@ -31,15 +31,20 @@ Physical form of item, links with <a href="https://github.com/yozozchomutova/Ast
 - ...
 - **Is Movable** - *? Can be moved by player. ?*
 - ...
+- **Item World Scale** - Scale of item just being in world / unslotted.
+- **Slot Scale** - Scale of item, when It's slotted.
+- **Destroy when Drained** - Item destroys itself when it's amount/fullness hits 0.
 - **Print Speed Override** - *? How fast item will be printed. ?*
 - ...
-- **Is Unslotable** - *? Item cannot be put on any slot. ?*
+- **Is Unslotable** - Item cannot be put on any slot.
 - ...
 
 ## Item Component (inherited)
 - **Item Type** - Linked <a href="">Item Type</a> to this physical item.
 
 ## Entity Link Component (inherited)
+- ...
+- **Entity Definition -> Components** - Idk what it does, but It's important for <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/Power-(PowerComponent,-ActorStreamingPowerNode)#actor-streaming-power-node">Actor Streaming Power Node Component</a>.
 - ...
 
 ## Terrain Component (inherited)
@@ -50,8 +55,11 @@ Physical form of item, links with <a href="https://github.com/yozozchomutova/Ast
 
 ## Clickable Component (inherited)
 - ...
-- **Use Action Requires Hold** - *? Player must hold to trigger action. ?**
-- **Default Use Context** - Type of use action.
+- **Has Use Interaction By Default** - Check this, if you want to have interactable item (e.g thrusters). Nothing happens, when value is changed during runtime.
+- ...
+- **Use Action Requires Hold** - Player must hold to trigger action.
+- ...
+- **Default Use Context** - Type of use action. It just changes display text, no functional differences.
 - ...
 
 ## Slots Component (inherited)
@@ -80,3 +88,7 @@ You can get control symbol variables using this method.<br>
 | - |
 
 ![image](https://github.com/user-attachments/assets/0f2f5ce4-f471-49b5-b753-609f9272b75a)
+
+# Keyboard Input
+Event graph won't trigger input events, when you press something on keyboard by default.<br>
+Just go to **Physical Item -> Input -> Auto Receive Input** and set that from **Disabled** to **Player 0**.
