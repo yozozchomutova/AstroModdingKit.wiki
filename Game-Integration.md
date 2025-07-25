@@ -134,9 +134,43 @@ alternative:
 }
 ```
 
+## Crate icons
+```JSON
+"item_list_entries": {
+    "/Game/Globals/AstroGameSingletonInstance": {
+        "CrateLogoMaterialInstances": [
+            "/Game/Mods/Author/[ ??? ]"
+        ]
+    }
+}
+```
+
+## Auto Arm/Crane item blacklist
+```JSON
+"item_list_entries": {
+    "/Game/Globals/AstroGameSingletonInstance": {
+        "AutoCraneItemBlackList": [
+            "/Game/Mods/Author/[ ItemType ]"
+        ]
+    }
+}
+```
+
 ## Auto Extractor resources
+**Better approach:**
+```JSON
+"item_list_entries": {
+    "/Game/Globals/AstroGameSingletonInstance": {
+        "ResourceExtractorWhiteList": [
+            "/Game/Mods/Author/[ ItemType ]"
+        ]
+    }
+}
+```
+
 You may use persistent actor here... Replace **Uranite** with your own **ItemType**.
 <img width="1054" height="273" alt="image" src="https://github.com/user-attachments/assets/87c64be2-6aa1-43bc-aecd-648f603216a0" />
+
 
 # Linking Actor Components to Actors
 Idk if it works with scene components aswell.
