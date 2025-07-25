@@ -16,6 +16,10 @@ Component parameters:
 # Actor Streaming Power Node
 Component, that takes and redistributes power to all other <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/Slots-(Child-Slot-Component)#power-cable-slot">power slots</a>. Use this component if you are using power slots in your <a href="https://github.com/yozozchomutova/AstroModdingKit/wiki/Physical-Item-(Blueprint)">physical item</a>.
 
+You must also add component in **EntityLinkComponent (Inheried)** like this:
+
+<img width="1212" height="608" alt="image" src="https://github.com/user-attachments/assets/4ddcd9d2-5315-4d81-9955-31ac5e37f8b9" />
+
 # Item drawing power (e.g. machine)
 You will have to use **Net Power Output**, **Enabled**, **Net Actual Load** variables here. Write some negative value (negative, because it takes power) in **Net Power Output** variable. Then you control if machine is working/using power or not by **Enabled** boolean variable. **Net Actual Load** can be used to control speed of machine. <br>Here is example scheme of how you can know, if machine is properly powered: 
 
