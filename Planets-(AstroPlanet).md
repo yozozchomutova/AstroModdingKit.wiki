@@ -22,6 +22,7 @@ First you have to understand Voxel Editing.
 TBA
 
 ## Natural landing spots
-TBA
+TBA */Game/Exploration/NaturalLandinPad_C is used inside ??SurfaceModifier??*
 
 ## Adding resource ores
+TBA - *Yet to discover. AstroFoliageType - , AstroFoliageActor - One for every planet, has array of AstroFoliageType and its probably responsive for all the ore/grass spawning except puzzles and hazards. AstroInstancedStaticMeshComponent - Actor gradually spawning and despawning as players moves around. Represents multiple meshes (e.g. ores) on one place.*
