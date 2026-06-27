@@ -4,9 +4,9 @@ As you may've guessed, this requires some kind of deeper knowledge of C++ and As
 Good starting point (with UE4SS): https://docs.ue4ss.com/dev/guides/creating-a-c++-mod.html
 
 ## BiomeWeight
-Function gets fired repeatedly as player moves around. 
+Function gets fired repeatedly as player moves around. You receive posiion of point (Xmm4,Xmm5,Xmm6), seed (*unknown*) and your goal is weight of that point (Xmm0).
 
-- XMM0 - Vector4(float) - Final weight that you'll set. Ranging 0.0f-1.0f. Ideally set same value in all 4 XYZW.
+- XMM0 - Vector4(float) - Final weight that you'll set. Ranging 0.0f-1.0f. Ideally set same value equally in all 4 XYZW.
 - XMM4 - Vector4(float) - Normal Vector Z
 - XMM5 - Vector4(float) - Normal Vector Y
 - XMM6 - Vector4(float) - Normal Vector X
@@ -14,7 +14,9 @@ Function gets fired repeatedly as player moves around.
 - Other XMMs - *Not figured out yet*
 
 ## Heights (Biome)
-- XMM0 - Vector4(float) - Final height that you'll set. Distance from GlobalBiome ground. Ideally set same value in all 4 XYZW.
+Function gets fired repeatedly as player moves around. You receive posiion of point (*unknown but probably its xmm4,xmm5,xmm6 too*), seed (*unknown*) and your goal is height of that point (Xmm0).
+
+- XMM0 - Vector4(float) - Final height that you'll set. Distance from GlobalBiome ground. Ideally set same value equally in all 4 XYZW.
 - Other XMMs - *Not figured out yet*
 
 # Example: Modifying Terran mountains and forests biome weights
