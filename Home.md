@@ -28,16 +28,13 @@ Contributors: io (s_h_r_o_m_p), ...
 | Milkev's notes | Some tips and discoveries from Milkev | https://docs.google.com/document/d/14Gqkhye9SsSQnZInmOBl5cRd5Spu0LV78IRetqeFrEA/edit?usp=sharing |
 | #mod-resources channel | Other modders share their own tips and discoveries. | *Discord server* |
 
-### Required Tools
+### Tools
 | Page | Desc | Link |
 | ----------------- | - | ------------------------------------ |
-| unreal_pak_cli | unpack/pack .pak files. Link is taken from modding docs. | https://astroneermodding.readthedocs.io/en/latest/_downloads/bce9dda7dbf626522c38011bc9c32b5f/unreal_pak_cli.zip |
-
-### Other Tools
-| Page | Desc | Link |
-| ----------------- | - | ------------------------------------ |
+| repak | unpack/pack .pak files. | https://github.com/trumank/repak/releases |
 | Unreal Engine 4.27 | Neccessary for making more complex mods. | *Get it from epic launcher store* |
 | UAssetGUI | Opens .uasset, shows it as table and structured tree list. Can also modify those files. | https://github.com/atenfyr/UAssetGUI/releases |
+| UE4SS | Debugger for UE games, but also mod loader engine for advanced DLL mods | https://github.com/UE4SS-RE/RE-UE4SS |
 | FModel | Opens .pak and is faster in searching than UAssetGUI. Read-only, JSON format. Can view and extract 3D models, audios, textures. | https://github.com/4sval/FModel/releases |
 | Blender | Create/Edit 3D models | https://www.blender.org/download/ |
 | WWise | Edit game sounds. Not neccessary for integrating new sounds. | https://www.audiokinetic.com/en/download/ |
@@ -48,5 +45,5 @@ Contributors: io (s_h_r_o_m_p), ...
 | ----------------- | - | ------------------------------------ |
 | UE Modding Tools | List of usefull programs that can be used for modding. (Made for any UE game) | https://github.com/Buckminsterfullerene02/UE-Modding-Tools |
 | Cheat Engine | Realtime  | https://www.cheatengine.org/downloads.php |
-| x64dbg | Debugging. You have to bypass debugger checker somehow. | ... |
-| Ghidra | Reverse Engineering. May take a lot of time analyzing executable. | ... |
+| x64dbg | Debugging. You have to bypass debugger checker somehow. | https://x64dbg.com/ |
+| Ghidra | Reverse Engineering. May take a lot of time analyzing executable. | https://github.com/NationalSecurityAgency/ghidra/releases |
