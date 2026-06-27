@@ -86,13 +86,52 @@ PatchASM(entry_forests_biome_weight, patchBytes_forests, patchSize);
 Output::send<LogLevel::Verbose>(STR("Patching finished\n"));
 ```
 
-## Example: Making usefull mod (HorizontalTerranBiomes)
+## Example: Making usefull mod (HorizontalTerranBiomes Mod)
 Concept:
 
-Gateway's can be easily removed under "Default__..._C -> X -> GatewayObjectPlacementProperties -> *remove all except last 2, they have vector Z=1 and Z=-1, which are poles*" in **/Game/Planets/PlanetAssets/T2_Planet_Terran** using UAssetGUI. 
+<img width="488" height="364" alt="image" src="https://github.com/user-attachments/assets/022010ec-324f-42c2-88ce-8f41b6b89e23" />
+
+Gateway's can be easily removed under "Default__..._C -> X -> GatewayObjectPlacementProperties -> *remove all except those who have vector Y=1 and Y=-1, which are poles*" in **/Game/Planets/PlanetAssets/T2_Planet_Terran** using UAssetGUI. 
 
 Colors can be easily changed too in **/Game/Planets/Palettes/Terran_Palette_02a** and look at all paletteEntries containing Mountains or Forest in name. Change Forest colors to brown and Mountain colors more whitish.
 
-Voxel Function: We'll be using XMM6 (Vector X) again. Since we want them equally on both sides, you can do something like ABS(xmm0). Both functions will be same, except Mountains will have additionally divide by 2 (so its further from equator). This math should result in pattern shown above.<br>
-Forest:    `XMM0 = ABS(XMM6);`<br>
-Mountains: `XMM0 = ABS(XMM6)/2.0f;`
+Voxel Function: We'll be using XMM6 (Vector X) again. Since we want them equally on both sides, you can do something like ABS(xmm0). Both functions will be same, except Forests will have additionally multiply by 2 (so its closer to the equator). This math should result in pattern shown above.<br>
+Forest:    `XMM0 = ABS(XMM6)*2.0f;`<br>
+Mountains: `XMM0 = ABS(XMM6);`
+
+In the end we end up with code:
+```Cpp
+// Patch Mountains biome weight function
+const int patchSize = 256;
+BYTE patchBytes_mountains[patchSize] = {
+    0x0F, 0x28, 0xC6,               // movasp xmm0, xmm6 (writes xmm6 (planet X vector) to the xmm0 (final weight value))
+
+    0x66, 0x0f, 0x76, 0xc9,         // pcmpeqd xmm1,xmm1 (fill Xmm1 with 1's)
+    0x66, 0x0f, 0x72, 0xd1, 0x01,   // psrld  xmm1,0x1 (bit shift right)
+    0x0f, 0x54, 0xc1,               // andps  xmm0,xmm1 (something like ABS())
+
+    0xC3                            // return
+};
+PatchASM(entry_mountains_biome_weight, patchBytes_mountains, patchSize);
+
+// Patch Forests biome weight function
+BYTE patchBytes_forests[patchSize] = {
+    0x0F, 0x28, 0xC6,               // movasp xmm0, xmm6 (writes xmm6 (planet X vector) to the xmm0 (final weight value))
+
+    0x66, 0x0f, 0x76, 0xc9,         // pcmpeqd xmm1,xmm1 (fill Xmm1 with 1's)
+    0x66, 0x0f, 0x72, 0xd1, 0x01,   // psrld  xmm1,0x1 (byte shift)
+    0x0f, 0x54, 0xc1,               // andps  xmm0,xmm1 (something like ABS())
+
+    0xb8, 0x00, 0x00, 0x00, 0x40,   // mov    eax,0x40000000
+    0x66, 0x0f, 0x6e, 0xc8,         // movd   xmm1,eax
+    0x0f, 0xc6, 0xc9, 0x00,         // shufps xmm1,xmm1,0x0
+    0x0f, 0x59, 0xc1,               // divps  xmm0,xmm1 (multiply by 2)
+
+    0xC3                            // return
+};
+PatchASM(entry_forests_biome_weight, patchBytes_forests, patchSize);
+```
+
+Final result:
+
+<img width="764" height="431" alt="image" src="https://github.com/user-attachments/assets/635d4d92-d014-4d5a-a652-cda9d8739b14" />
