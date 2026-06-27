@@ -9,3 +9,5 @@ List of all changes/new pages being on this wiki.
 
 # [26/06/2026]
 - New page: **Voxel Functions (Biome weight, Height) (UE4SS Cpp)**
+- Updated: **Planets (AstroPlanet)**
+- Updated: **Resources (Nuggets)**
