@@ -22,6 +22,12 @@ Function gets fired repeatedly as player moves around.
 So first we have to get offset address of our targetted voxel function. x64dbg is ideal for this, where you find entry address in symbols and then click right -> Copy -> RVA. Paste RVA into your C++ code. Optionally, you can either print in console or print a few bytes from there to confirm you're on correct address.
 
 ```CPP
+// Don't forget to add libraries
+#include <stdio.h>
+#include <Mod/CppUserModBase.hpp>
+#include <Windows.h>
+#include <cinttypes>
+
 public:
 // Launches once on UE4SS start
 auto on_unreal_init() -> void override
@@ -135,3 +141,7 @@ PatchASM(entry_forests_biome_weight, patchBytes_forests, patchSize);
 Final result:
 
 <img width="764" height="431" alt="image" src="https://github.com/user-attachments/assets/635d4d92-d014-4d5a-a652-cda9d8739b14" />
+
+## Source codes
+- Script from **HorizontalTerranBiomes Mod**: https://github.com/yozozchomutova/AstroModdingKit/blob/master/RawAssets/HorizontalTerranBiomes_dllmain.cpp
+- Script for adding GUI tab to experiment with voxel function registries: https://github.com/yozozchomutova/AstroModdingKit/blob/master/RawAssets/VoxelFunc_dllmain.cpp
