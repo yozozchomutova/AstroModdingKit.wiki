@@ -147,3 +147,15 @@ Final result:
 ## Source codes
 - Script from **HorizontalTerranBiomes Mod**: https://github.com/yozozchomutova/AstroModdingKit/blob/master/RawAssets/HorizontalTerranBiomes_dllmain.cpp
 - Script for adding GUI tab to experiment with voxel function registries: https://github.com/yozozchomutova/AstroModdingKit/blob/master/RawAssets/VoxelFunc_dllmain.cpp
+
+## (WIP) Adding custom biomes
+
+## (WIP) Material functions
+
+| Function name | Description |
+| - | - |
+| ___ModuleEntryPoint_Plains_Terran_01 | Controlspainting/materials |
+| ___ModuleEntryPoint_Plains_Terran_01_BiomeWeight | Controls biome weight values |
+| ___ModuleEntryPoint_Plains_Terran_01_Heights | Controls terrain heights |
+
+**movaps [rax+10],xmm2** - Changes biome color, hardness and properties defined in material palette. Xmm2 represents index of item in material palette.<br>*Xmm? = Vector4(float) all values equally.*
