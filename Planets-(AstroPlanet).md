@@ -30,12 +30,12 @@
 Surface, Crust, Mantle, Core biomes currently won't work because they require Voxel Functions (telling where and how to spawn biomes and terrain height) defined in the .exe file. Currently not possible, unless you do some reverse engineering.
 
 ## [1] Create new AstroPlanet actor
-Create new actor and define values as mentioned above. Create also new Material Palette (which is UObject) and create your palette entries. First one should be named "Base01", which defines material of your Global Biome voxels/terrain. Assign your Material Palette into your AstroPlanet actor.
+Create new actor and define values as mentioned above. Create also new Material Palette (which is UObject, you can create it from script or you can directly copy mine: https://github.com/yozozchomutova/AstroModdingKit/blob/master/Content/Mods/Yzch/PlanetTest/NewPlanet_Palette.uasset) and create your palette entries. First one should be named "Base01", which defines material of your Global Biome voxels/terrain. Assign your Material Palette into your AstroPlanet actor.
 
 ## [2] Planet Spawner
 AstroPlanet actors are always serialized during saving game. This is important to know, since you need to spawn planet only once (when new game is created). Otherwise you'll end up with multiple planet instances every time you load existing save. Add your PlanetSpawner actor to PersistentActors metadata.
 
-<img width="1270" height="367" alt="image" src="https://github.com/user-attachments/assets/c15d8370-555d-4443-a303-dcf4c6b8f48d" />
+<img width="1270" height="300" alt="image" src="https://github.com/user-attachments/assets/c15d8370-555d-4443-a303-dcf4c6b8f48d" />
 
 ## Hard UE limits
 When it comes to generating terrain/caves/objects, this becomes very limited. Generating such stuff works through C++ code in .exe game, which we can't get access through. So, another a bit ugly way to do this is by manually sculping terrain using **"Do Deform**" blueprint node. This can be used as one time process (for new save), game remembers sculped terrain afterwards. But this greatly increases save game file (bigger planet = bigger changes = bigger file size), because game takes this as "player modified" terrain and not generated through their C++ code.
