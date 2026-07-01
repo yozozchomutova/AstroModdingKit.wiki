@@ -152,10 +152,10 @@ Final result:
 
 ## (WIP) Material functions
 
-| Function name | Description |
+| Function name | Description | Address |
 | - | - |
-| ___ModuleEntryPoint_Plains_Terran_01 | Controlspainting/materials |
-| ___ModuleEntryPoint_Plains_Terran_01_BiomeWeight | Controls biome weight values |
-| ___ModuleEntryPoint_Plains_Terran_01_Heights | Controls terrain heights |
+| ___ModuleEntryPoint_Plains_Terran_01 | Controlspainting/materials | rdi+0x82 |
+| ___ModuleEntryPoint_Plains_Terran_01_BiomeWeight | Controls biome weight values | rdi+0x90 |
+| ___ModuleEntryPoint_Plains_Terran_01_Heights | Controls terrain heights | rdi+0x98 |
 
 **movaps [rax+10],xmm2** - Changes biome color, hardness and properties defined in material palette. Xmm2 represents index of item in material palette.<br>*Xmm? = Vector4(float) all values equally.*
