@@ -153,8 +153,8 @@ Final result:
 ## (WIP) Material functions
 
 | Function name | Description | Address |
-| - | - |
-| ___ModuleEntryPoint_Plains_Terran_01 | Controlspainting/materials | rdi+0x82 |
+| - | - | - |
+| ___ModuleEntryPoint_Plains_Terran_01 | Controls painting/materials | rdi+0x82 |
 | ___ModuleEntryPoint_Plains_Terran_01_BiomeWeight | Controls biome weight values | rdi+0x90 |
 | ___ModuleEntryPoint_Plains_Terran_01_Heights | Controls terrain heights | rdi+0x98 |
 
