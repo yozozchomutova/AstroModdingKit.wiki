@@ -1,5 +1,5 @@
 # Creating new resource
-| **Before you start** you have to download and replace https://github.com/yozozchomutova/AstroModdingKit/blob/master/Content/Items/Nuggets/ResourceNuggetFlecks.uasset**. In original modding kit has incorrect AssetGUID, which makes game crash/or resource not work when using from it, this one is fixed. |
+| **Before you start** you have to download and replace first <br>1. https://github.com/yozozchomutova/AstroModdingKit/blob/master/Content/Items/ResourceBundleNuggets.uasset and then<br>2. https://github.com/yozozchomutova/AstroModdingKit/blob/master/Content/Items/Nuggets/ResourceNuggetFlecks.uasset. In original modding kit has incorrect AssetGUID, which makes game crash/or resource not work when using from it, this one is fixed. |
 | - |
 ### Create assets
 I'll be creating **Uranium** resource as an example. It will be obtainable using **Soil Centrifuge**.
